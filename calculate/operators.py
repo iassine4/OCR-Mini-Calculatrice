@@ -128,3 +128,4 @@ class Operators:
                 self.result /= float(self.numbers[i])
             except ZeroDivisionError:
                 self.result = None
+                return
