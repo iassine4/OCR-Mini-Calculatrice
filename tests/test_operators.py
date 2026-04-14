@@ -141,3 +141,12 @@ def test_division_should_return_none_with_zero_division():
     operation = "5.5 / 0"
     expected_value = None
     assert sut.division(operation) == expected_value
+
+
+def test_division_should_return_none_with_zero_division_followed_by_another_number():
+    sut = Operators()
+    operation = "5.5 / 0 / 10"
+
+    expected_value = None
+
+    assert sut.division(operation) == expected_value
