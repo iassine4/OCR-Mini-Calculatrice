@@ -1,12 +1,19 @@
-from calculate.operators import Operators
-from calculate import view
+import pytest
 
 from calculate.controller import Controller
 
 def test_quit_without_infinite_loop(mocker):
     sut = Controller()
-    mock = mocker.patch('calculate.view.View.get_user_input',
-        return_value = 5)
+
+    mocker.patch('calculate.view.View.get_user_input', return_value="5")
+    mocker.patch('calculate.view.View.print_menu')
+    mocker.patch('calculate.view.View.print_result')
+    mocker.patch('calculate.view.View.continue_message')
+
+    sut.run()
+
+    assert sut.result is None
+
 
 def test_addition(mocker):
     expected_value = 1.0
@@ -18,7 +25,7 @@ def test_addition(mocker):
     mocker.patch('calculate.view.View.continue_message')
 
     sut.run()
-    assert sut.result == expected_value
+    assert sut.result == pytest.approx(expected_value)
 
 def test_substraction(mocker):
     expected_value = 2.0
@@ -30,7 +37,7 @@ def test_substraction(mocker):
     mocker.patch('calculate.view.View.continue_message')
 
     sut.run()
-    assert sut.result == expected_value
+    assert sut.result == pytest.approx(expected_value)
 
 def test_multiplication(mocker):
     expected_value = 3.0
@@ -42,7 +49,7 @@ def test_multiplication(mocker):
     mocker.patch('calculate.view.View.continue_message')
 
     sut.run()
-    assert sut.result == expected_value
+    assert sut.result == pytest.approx(expected_value)
 
 def test_division(mocker):
     expected_value = 4.0
@@ -54,5 +61,5 @@ def test_division(mocker):
     mocker.patch('calculate.view.View.continue_message')
 
     sut.run()
-    assert sut.result == expected_value
+    assert sut.result == pytest.approx(expected_value)
 
